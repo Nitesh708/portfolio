@@ -91,6 +91,14 @@ const buttonItem: Variants = {
 // --- Hero Component ---
 export default function Hero() {
   const typingText = useTypingEffect(ROLES);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
     <section 
@@ -192,8 +200,9 @@ export default function Hero() {
       <motion.a
         href="#about"
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.5 }}
+        animate={{ opacity: scrolled ? 0 : 1 }}
+        style={{ pointerEvents: scrolled ? 'none' : 'auto' }}
+        transition={{ delay: scrolled ? 0 : 1.5, duration: 0.3 }}
         className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-fuchsia-400 hover:text-fuchsia-300 transition-colors animate-bounce z-10"
         aria-label="Scroll down to About section"
       >
