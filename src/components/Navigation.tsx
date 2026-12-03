@@ -28,46 +28,26 @@ export default function Navigation() {
   const resumeHref =
     "https://drive.google.com/file/d/1IowTkDohae-6A-VqFda9NMxxmQEHPdIW/view?usp=sharing";
 
-  const discordWebhook =
-    "https://discord.com/api/webhooks/1433397512206680155/_u3pCEJccJ04TqY0N2WTkhf4DNPKhMu3--_v6eyd1dTHz4SvjmV2l2j06NYOEsN-7Cww";
-
   const handleLinkClick = () => {
     setIsOpen(false);
   };
 
-  const notifyResumeDownload = async () => {
+  // Notification is sent server-side (Netlify Function) so no secrets live in the browser.
+  const notifyResumeDownload = () => {
     try {
-      // Optional: Ask user for name/email (skip if you don't want prompt)
-      // const name = prompt("Enter your name (optional):") || "Anonymous";
-
-      // Get IP/location info via public API
-      let locationInfo = "Unknown";
-      try {
-        const ipRes = await fetch("https://ipapi.co/json");
-        const data = await ipRes.json();
-        locationInfo = `${data.city}, ${data.region}, ${data.country_name} (${data.ip})`;
-      } catch {
-        // ignore
-      }
-
-      const content = [
-        "📥 **Resume Downloaded**",
-        // `**Name:** ${name}`,
-        `**Location:** ${locationInfo}`,
-        `**Browser:** ${navigator.userAgent}`,
-        `**Language:** ${navigator.language}`,
-        `**Screen:** ${window.screen.width}x${window.screen.height}`,
-        `**Referrer:** ${document.referrer || "none"}`,
-        `**Time:** ${new Date().toISOString()}`,
-      ].join("\n");
-
-      await fetch(discordWebhook, {
+      fetch("/.netlify/functions/notify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ content }),
-      });
-    } catch (err) {
-      console.error("Failed to send download notification:", err);
+        body: JSON.stringify({
+          browser: navigator.userAgent,
+          language: navigator.language,
+          screen: `${window.screen.width}x${window.screen.height}`,
+          referrer: document.referrer,
+        }),
+        keepalive: true,
+      }).catch(() => {});
+    } catch {
+      /* never block opening the resume */
     }
   };
 
