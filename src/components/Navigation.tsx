@@ -26,7 +26,7 @@ export default function Navigation() {
 
   // Google Drive view link
   const resumeHref =
-    "https://drive.google.com/file/d/1IowTkDohae-6A-VqFda9NMxxmQEHPdIW/view?usp=sharing";
+    "https://drive.google.com/file/d/1cV562dCSZRF7hGRJzslRkndhIC2ea1QI/view?usp=drive_link";
 
   const handleLinkClick = () => {
     setIsOpen(false);
