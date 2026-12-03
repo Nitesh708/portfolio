@@ -4,6 +4,61 @@
 @tailwind components;
 @tailwind utilities;
 
+
+/* ───────────── Theme tokens ───────────── */
+:root {
+  --primary-bg: 26 26 46;
+  --secondary-bg: 22 33 62;
+  --accent-1: 0 245 195;
+  --text-primary: 224 224 224;
+  --text-secondary: 160 160 160;
+}
+
+/* ───────────── Light mode (plain) ─────────────
+   The sections use fixed dark hex classes, so light mode remaps them here. */
+html.light {
+  color-scheme: light;
+  --primary-bg: 255 255 255;
+  --secondary-bg: 241 245 249;
+  --accent-1: 13 148 136;
+  --text-primary: 15 23 42;
+  --text-secondary: 71 85 105;
+}
+
+/* page / section backgrounds */
+.light .bg-\[\#0d0d1a\],
+.light .bg-\[\#0a0f1c\],
+.light .bg-\[\#13131f\],
+.light #projects { background: #ffffff !important; }
+.light #about::before { background-image: none !important; }
+
+/* cards, chips, inputs */
+.light .bg-\[\#1a1a2b\],
+.light .bg-\[\#11172b\],
+.light .bg-\[\#12121f\] {
+  background: #f8fafc !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12) !important;
+}
+.light .bg-\[\#0f0f1c\] { background: #f1f5f9 !important; }
+.light .bg-\[\#2a2a3d\] { background: #e2e8f0 !important; }
+.light .ring-\[\#1a1a2b\] { --tw-ring-color: #ffffff; }
+.light .bg-gray-700\/50 { background: #cbd5e1 !important; }
+.light .border-gray-600 { border-color: #cbd5e1 !important; }
+.light input, .light textarea { color: #0f172a !important; }
+.light input.bg-\[\#0d0d1a\], .light textarea.bg-\[\#0d0d1a\] { background: #ffffff !important; }
+
+/* text */
+.light .text-white { color: #0f172a; }
+.light .text-gray-200, .light .text-gray-300 { color: #334155; }
+.light .text-gray-400, .light .text-gray-500 { color: #475569; }
+.light .text-teal-400 { color: #0f766e; }
+.light .text-fuchsia-400 { color: #a21caf; }
+.light .text-fuchsia-500, .light .text-fuchsia-300 { color: #a21caf; }
+/* keep dark text on solid teal / fuchsia buttons */
+.light .bg-teal-400.text-\[\#0d0d1a\],
+.light button.text-\[\#0d0d1a\] { color: #0d0d1a; }
+.light .hover\:bg-teal-400:hover { color: #0d0d1a !important; }
+
 @layer base {
   html {
     scroll-behavior: smooth;

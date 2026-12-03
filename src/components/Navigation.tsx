@@ -1,9 +1,34 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Sun, Moon } from "lucide-react";
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isLight, setIsLight] = useState(
+    () => document.documentElement.classList.contains("light")
+  );
+
+  const toggleTheme = () => {
+    const next = !isLight;
+    setIsLight(next);
+    document.documentElement.classList.toggle("light", next);
+    try {
+      localStorage.setItem("theme", next ? "light" : "dark");
+    } catch {
+      /* storage unavailable */
+    }
+  };
+
+  const themeButton = (
+    <button
+      onClick={toggleTheme}
+      aria-label={isLight ? "Switch to dark mode" : "Switch to light mode"}
+      title={isLight ? "Dark mode" : "Light mode"}
+      className="p-2 rounded-xl border border-accent-1/40 text-text-primary hover:bg-accent-1/10 transition-colors duration-300"
+    >
+      {isLight ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+    </button>
+  );
 
   useEffect(() => {
     const handleScroll = () => {
@@ -92,18 +117,23 @@ export default function Navigation() {
             >
               Resume
             </a>
+
+            {themeButton}
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile: theme + menu toggle */}
+          <div className="md:hidden flex items-center gap-3">
+          {themeButton}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-text-primary hover:text-accent-1 transition-colors duration-300"
+            className="text-text-primary hover:text-accent-1 transition-colors duration-300"
             aria-label="Toggle menu"
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
+          </div>
         </div>
       </div>
 
