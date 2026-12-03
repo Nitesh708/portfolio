@@ -1,180 +1,188 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
-// No lucide-react or other icons needed if using devicon, keeping only Framer Motion imports
 
 interface Skill {
   name: string;
-  // Use a generic devicon class string for the icon
-  icon?: string; 
+  icon?: string; // devicon class
 }
 
 interface SkillCategory {
   title: string;
-  // Using Tailwind utility classes for color
-  titleColor: string; 
+  accent: "teal" | "fuchsia";
   skills: Skill[];
 }
 
-// --- Skill Data Redesigned to Match Resume ---
+const AWS = "devicon-amazonwebservices-plain-wordmark";
 
-// NOTE: Mapping devicon classes to resume skills. Some icons are approximations.
+// Grouped exactly like the resume
 const skillCategories: SkillCategory[] = [
   {
-    title: "Programming Languages",
-    titleColor: "text-teal-400", // Using Teal for primary tech categories
+    title: "Languages",
+    accent: "teal",
     skills: [
-      { name: "Java", icon: "devicon-java-plain-wordmark" }, // From resume
-      { name: "Python", icon: "devicon-python-plain-wordmark" }, // From resume
-      { name: "JavaScript", icon: "devicon-javascript-plain" }, // From resume
-      { name: "C++", icon: "devicon-cplusplus-plain" }, // From resume
-      { name: "C", icon: "devicon-c-plain" }, // From resume
+      { name: "Java", icon: "devicon-java-plain" },
+      { name: "Python", icon: "devicon-python-plain" },
+      { name: "JavaScript", icon: "devicon-javascript-plain" },
+      { name: "C++", icon: "devicon-cplusplus-plain" },
+      { name: "C", icon: "devicon-c-plain" },
     ],
   },
   {
-    title: "Frameworks & Databases",
-    titleColor: "text-fuchsia-400", // Using Fuchsia for frameworks/databases
+    title: "Backend",
+    accent: "fuchsia",
     skills: [
-      { name: "Spring Boot", icon: "devicon-spring-plain-wordmark" }, // From resume
-      { name: "Angular", icon: "devicon-angularjs-plain" }, // From resume
-      { name: "Spring Security", icon: "devicon-spring-plain-wordmark" },
+      { name: "Spring Boot", icon: "devicon-spring-plain" },
+      { name: "Spring Security", icon: "devicon-spring-plain" },
+      { name: "REST APIs" },
+      { name: "Microservices" },
+      { name: "Flask", icon: "devicon-flask-original" },
+    ],
+  },
+  {
+    title: "Frontend",
+    accent: "teal",
+    skills: [
+      { name: "Angular", icon: "devicon-angularjs-plain" },
       { name: "React", icon: "devicon-react-original" },
-      { name: "HTML5 / CSS3", icon: "devicon-html5-plain" },
-      { name: "Flask", icon: "devicon-flask-original-wordmark" }, // From resume
-      { name: "MySQL", icon: "devicon-mysql-plain-wordmark" }, // From resume
-      { name: "DynamoDB", icon: "devicon-amazonwebservices-plain-wordmark" }, // From resume
-      { name: "Timestream", icon: "devicon-amazonwebservices-plain-wordmark" }, // From resume (AWS icon used as approximation)
-      { name: "Selenium", icon: "devicon-selenium-original" }, // From resume
-        { name: "Appium", icon: "devicon-appium-original" }, // From resume
-      // Added MongoDB from the project section for completeness
+      { name: "HTML5", icon: "devicon-html5-plain" },
+      { name: "CSS3", icon: "devicon-css3-plain" },
     ],
   },
   {
-    title: "AWS Cloud & DevOps",
-    titleColor: "text-teal-400",
+    title: "Cloud & Distributed Systems",
+    accent: "fuchsia",
     skills: [
-      { name: "AWS IoTcore", icon: "devicon-amazonwebservices-plain-wordmark" }, // From resume
-      { name: "Lambda", icon: "devicon-amazonwebservices-plain-wordmark" }, // From resume
-      { name: "Kinesis", icon: "devicon-amazonwebservices-plain-wordmark" }, // Flink/Stream from resume
-      { name: "CloudWatch", icon: "devicon-amazonwebservices-plain-wordmark" },
-      { name: "Secrets Manager", icon: "devicon-amazonwebservices-plain-wordmark" },
-      { name: "S3", icon: "devicon-amazonwebservices-plain-wordmark" }, // From resume
-      { name: "EC2", icon: "devicon-amazonwebservices-plain-wordmark" }, // From resume
-      { name: "Git & Bitbucket", icon: "devicon-git-plain-wordmark" }, // From resume
-      { name: "CI/CD (CodeDeploy)", icon: "devicon-jenkins-plain" }, // From resume (using Jenkins icon as CI/CD general)
-      { name: "Redis", icon: "devicon-redis-plain-wordmark" }, // From resume
+      { name: "EC2", icon: AWS },
+      { name: "S3", icon: AWS },
+      { name: "Lambda", icon: AWS },
+      { name: "CloudWatch", icon: AWS },
+      { name: "Secrets Manager", icon: AWS },
+      { name: "IoT Core", icon: AWS },
+      { name: "Kinesis Data Streams", icon: AWS },
+      { name: "Kinesis Data Analytics", icon: AWS },
     ],
   },
   {
-    title: "Tools & Soft Skills",
-    titleColor: "text-fuchsia-400",
+    title: "Databases & Caching",
+    accent: "teal",
     skills: [
-      { name: "JIRA", icon: "devicon-jira-plain-wordmark" }, // From resume
-      { name: "IntelliJ", icon: "devicon-intellij-plain-wordmark" }, // From resume
-      { name: "Visual Studio", icon: "devicon-visualstudio-plain" }, // From resume
-      { name: "AI Tools (Claude, ChatGPT, Gemini, Copilot)" },
-      { name: "Leadership", icon: "devicon-bash-plan" }, // General icon
-      { name: "Goal-Oriented", icon: "devicon-bash-pain" }, // General icon
-      { name: "DaVinci Resolve 20.0", icon: "devicon-bash-lain" }, // General icon (for Video Editing)
+      { name: "MySQL", icon: "devicon-mysql-plain" },
+      { name: "DynamoDB", icon: AWS },
+      { name: "Timestream", icon: AWS },
+      { name: "Redis", icon: "devicon-redis-plain" },
+    ],
+  },
+  {
+    title: "DevOps & Tools",
+    accent: "fuchsia",
+    skills: [
+      { name: "Git", icon: "devicon-git-plain" },
+      { name: "Bitbucket", icon: "devicon-bitbucket-original" },
+      { name: "Jira", icon: "devicon-jira-plain" },
+      { name: "CodeDeploy", icon: AWS },
+      { name: "IntelliJ IDEA", icon: "devicon-intellij-plain" },
+      { name: "Visual Studio", icon: "devicon-visualstudio-plain" },
+    ],
+  },
+  {
+    title: "Testing & Automation",
+    accent: "teal",
+    skills: [
+      { name: "Selenium", icon: "devicon-selenium-original" },
+      { name: "Appium" },
+    ],
+  },
+  {
+    title: "AI Tools & Development",
+    accent: "fuchsia",
+    skills: [
+      { name: "ChatGPT" },
+      { name: "Claude" },
+      { name: "Google Gemini" },
+      { name: "GitHub Copilot", icon: "devicon-github-original" },
+      { name: "AI-assisted coding" },
+      { name: "Custom GPT agents" },
     ],
   },
 ];
 
-// --- COMPONENT ---
+const styles = {
+  teal: {
+    title: "text-teal-400",
+    bar: "bg-teal-400",
+    chip: "hover:border-teal-400/60 hover:bg-teal-400/10",
+    icon: "text-teal-400",
+  },
+  fuchsia: {
+    title: "text-fuchsia-400",
+    bar: "bg-fuchsia-500",
+    chip: "hover:border-fuchsia-400/60 hover:bg-fuchsia-400/10",
+    icon: "text-fuchsia-400",
+  },
+};
+
+const container: Variants = {
+  hidden: { opacity: 0 },
+  show: { opacity: 1, transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
+};
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: "easeOut" } },
+};
 
 export default function Skills() {
-  // Animation variants (No changes needed)
-  const container: Variants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1, delayChildren: 0.2 },
-    },
-  };
-
-  const fadeUp: Variants = {
-    hidden: { opacity: 0, y: 30, scale: 0.95 },
-    show: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] },
-    },
-  };
-
   return (
-    <section id="skills" className="py-20 md:py-28 bg-[#0a0f1c] text-white">
-      <div className="container mx-auto px-6 md:px-12 lg:px-20 max-w-14xl"> {/* Using max-w-7xl for consistency */}
+    <section id="skills" className="py-20 md:py-24 bg-[#0a0f1c] text-white">
+      <div className="container mx-auto px-6 md:px-12 lg:px-20">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
-          {/* Changed 'cyan-400' to 'teal-400' for consistency with other sections */}
           <h2 className="text-4xl md:text-5xl font-bold text-teal-400 mb-4 tracking-tight">
             Skills & <span className="text-fuchsia-500">Expertise</span>
           </h2>
-          {/* Changed 'pink-500' to 'fuchsia-500' for consistency */}
-          <div className="h-1 w-20 bg-fuchsia-500 mx-auto rounded-full"></div> 
-          <p className="text-gray-400 text-base md:text-lg mt-4 max-w-2xl mx-auto">
-            A blend of technologies and tools I use to bring ideas to life.
-          </p>
+          <div className="h-1 w-20 bg-fuchsia-500 mx-auto rounded-full"></div>
         </motion.div>
 
-        {/* Skill Categories */}
         <motion.div
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true }}
-          className="space-y-16"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid gap-5 md:grid-cols-2 xl:grid-cols-4"
         >
-          {skillCategories.map((category, index) => (
-            <motion.div key={index} variants={fadeUp} className="mb-8">
-              <h3
-                // Use the category's dedicated color class
-                className={`text-2xl md:text-3xl font-bold mb-6 ${category.titleColor}`}
-              >
-                {category.title}
-              </h3>
-
+          {skillCategories.map((category) => {
+            const c = styles[category.accent];
+            return (
               <motion.div
-                variants={container}
-                // Simplified grid layout for all categories to be consistent
-                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-6"
+                key={category.title}
+                variants={fadeUp}
+                className="bg-[#11172b] rounded-2xl p-5 border border-white/5 shadow-xl"
               >
-                {category.skills.map((skill, i) => (
-                  <motion.div
-                    key={i}
-                    variants={fadeUp}
-                    whileHover={{
-                      scale: 1.05,
-                      y: -4,
-                      transition: { duration: 0.2 },
-                      // Added hover shadow for depth and engagement
-                      boxShadow: "0 10px 15px -3px rgba(52, 211, 163, 0.3), 0 4px 6px -2px rgba(52, 211, 163, 0.1)", // custom teal shadow
-                    }}
-                    // Using a darker background for contrast: #11172b
-                    className="flex flex-col items-center justify-center bg-[#11172b] rounded-xl py-6 px-4 hover:bg-[#18223a] transition-colors duration-300 shadow-xl border border-transparent hover:border-teal-400/50 cursor-pointer"
-                  >
-                    {skill.icon ? (
-                      // Only render icon if defined
-                      <i className={`${skill.icon} text-4xl text-teal-400 mb-3`}></i>
-                    ) : (
-                      // Fallback for soft skills without a specific icon
-                      <div className="text-3xl font-extrabold text-teal-400 mb-3">#</div>
-                    )}
-                    
-                    <span className="text-gray-200 font-semibold text-sm md:text-base text-center tracking-wide">
+                <div className="flex items-center gap-2 mb-4">
+                  <span className={`h-5 w-1 rounded-full ${c.bar}`} />
+                  <h3 className={`text-lg font-bold ${c.title}`}>{category.title}</h3>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <span
+                      key={skill.name}
+                      className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0a0f1c] border border-white/10 text-gray-200 text-sm font-medium transition-colors duration-200 ${c.chip}`}
+                    >
+                      {skill.icon && <i className={`${skill.icon} text-base ${c.icon}`} />}
                       {skill.name}
                     </span>
-                  </motion.div>
-                ))}
+                  ))}
+                </div>
               </motion.div>
-            </motion.div>
-          ))}
+            );
+          })}
         </motion.div>
       </div>
     </section>
