@@ -37,6 +37,9 @@ const skillCategories: SkillCategory[] = [
     skills: [
       { name: "Spring Boot", icon: "devicon-spring-plain-wordmark" }, // From resume
       { name: "Angular", icon: "devicon-angularjs-plain" }, // From resume
+      { name: "Spring Security", icon: "devicon-spring-plain-wordmark" },
+      { name: "React", icon: "devicon-react-original" },
+      { name: "HTML5 / CSS3", icon: "devicon-html5-plain" },
       { name: "Flask", icon: "devicon-flask-original-wordmark" }, // From resume
       { name: "MySQL", icon: "devicon-mysql-plain-wordmark" }, // From resume
       { name: "DynamoDB", icon: "devicon-amazonwebservices-plain-wordmark" }, // From resume
@@ -53,6 +56,8 @@ const skillCategories: SkillCategory[] = [
       { name: "AWS IoTcore", icon: "devicon-amazonwebservices-plain-wordmark" }, // From resume
       { name: "Lambda", icon: "devicon-amazonwebservices-plain-wordmark" }, // From resume
       { name: "Kinesis", icon: "devicon-amazonwebservices-plain-wordmark" }, // Flink/Stream from resume
+      { name: "CloudWatch", icon: "devicon-amazonwebservices-plain-wordmark" },
+      { name: "Secrets Manager", icon: "devicon-amazonwebservices-plain-wordmark" },
       { name: "S3", icon: "devicon-amazonwebservices-plain-wordmark" }, // From resume
       { name: "EC2", icon: "devicon-amazonwebservices-plain-wordmark" }, // From resume
       { name: "Git & Bitbucket", icon: "devicon-git-plain-wordmark" }, // From resume
@@ -67,6 +72,7 @@ const skillCategories: SkillCategory[] = [
       { name: "JIRA", icon: "devicon-jira-plain-wordmark" }, // From resume
       { name: "IntelliJ", icon: "devicon-intellij-plain-wordmark" }, // From resume
       { name: "Visual Studio", icon: "devicon-visualstudio-plain" }, // From resume
+      { name: "AI Tools (Claude, ChatGPT, Gemini, Copilot)" },
       { name: "Leadership", icon: "devicon-bash-plan" }, // General icon
       { name: "Goal-Oriented", icon: "devicon-bash-pain" }, // General icon
       { name: "DaVinci Resolve 20.0", icon: "devicon-bash-lain" }, // General icon (for Video Editing)

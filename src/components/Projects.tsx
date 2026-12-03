@@ -3,7 +3,8 @@ import { motion, AnimatePresence, Variants } from 'framer-motion';
 import {
   ExternalLink, X, ArrowUpRight,
   Users, Zap, Database, Layers,
-  Gamepad2, Wifi, Puzzle, Trophy,
+  Gamepad2, Wifi, Puzzle,
+  Mail, ShieldCheck, FileDown, Palette,
 } from 'lucide-react';
 
 interface Highlight { icon: React.ElementType; text: string }
@@ -14,11 +15,26 @@ interface Project {
   description: string;
   highlights: Highlight[];
   technologies: string[];
-  live: string;
+  live?: string;
   accent: 'teal' | 'fuchsia';
 }
 
 const projects: Project[] = [
+  {
+    title: 'Moment',
+    subtitle: 'Digital Invitation Platform · Oct 2026 – Present',
+    tagline: 'Animated digital invitations',
+    description:
+      'A full stack platform for creating and sharing animated digital invitations, with templates for weddings, birthdays, festivals, corporate events, and other occasions.',
+    highlights: [
+      { icon: Palette,     text: 'Invitation editor and responsive guest pages with schedules, venue maps, countdowns, and RSVP forms' },
+      { icon: Mail,        text: 'Supabase for auth, invitation storage, guest replies, media uploads, and saved templates' },
+      { icon: FileDown,    text: 'Reply tracking and CSV export for invitation management' },
+      { icon: ShieldCheck, text: 'Access controls protecting user data' },
+    ],
+    technologies: ['Next.js', 'React', 'Supabase', 'Vercel'],
+    accent: 'teal',
+  },
   {
     title: 'Impostor Word Game',
     subtitle: 'Personal Project · April 2026 – Present',
@@ -33,23 +49,23 @@ const projects: Project[] = [
     ],
     technologies: ['React', 'Vite', 'PartyKit', 'Supabase', 'Netlify', 'Flutter'],
     live: 'https://imposter-word.netlify.app/',
-    accent: 'teal',
+    accent: 'fuchsia',
   },
   {
-    title: 'Crimson Manor',
-    subtitle: 'Personal Project',
-    tagline: 'Multiplayer mystery deduction game',
+    title: 'Clue-Do',
+    subtitle: 'Personal Project · May 2026 – Jun 2026',
+    tagline: 'Real-time multiplayer mystery deduction game',
     description:
-      'A browser-based multiplayer mystery deduction game set in a gothic manor. Players gather clues, interrogate suspects, and race to solve the crime before the killer strikes again — inspired by the classic Cluedo board game.',
+      'A real-time multiplayer mystery deduction game inspired by Cluedo (originally titled Crimson Manor), where players gather clues, eliminate suspects, and identify the correct suspect, weapon, and location.',
     highlights: [
-      { icon: Gamepad2, text: 'Classic Cluedo-inspired deduction gameplay in the browser' },
-      { icon: Wifi,     text: 'Real-time multiplayer with live room-based sessions' },
-      { icon: Puzzle,   text: 'Dynamic clue distribution and suspect mechanics each round' },
-      { icon: Trophy,   text: 'Score tracking and win/loss states across game rounds' },
+      { icon: Wifi,     text: 'PartyKit WebSockets for low-latency, synchronized game state across all players' },
+      { icon: Gamepad2, text: 'Room management, turn-based gameplay, and game progression on an event-driven architecture' },
+      { icon: Puzzle,   text: 'Clue-sharing mechanics and dynamic suspect elimination' },
+      { icon: Database, text: 'Supabase for persistent game data; automated Netlify deployments' },
     ],
-    technologies: ['React', 'Netlify'],
+    technologies: ['React', 'Vite', 'PartyKit', 'Supabase', 'Netlify'],
     live: 'https://clue-do.netlify.app/',
-    accent: 'fuchsia',
+    accent: 'teal',
   },
 ];
 
@@ -122,9 +138,9 @@ function Card({ project, index, onOpen }: { project: Project; index: number; onO
           {String(index + 1).padStart(2, '0')}
         </span>
         {/* Live badge */}
-        <span className={`absolute top-3 right-3 px-3 py-1 ${ac.badgeBg} ${ac.badgeText} text-xs font-bold rounded-full shadow-lg`}>
+        {project.live && <span className={`absolute top-3 right-3 px-3 py-1 ${ac.badgeBg} ${ac.badgeText} text-xs font-bold rounded-full shadow-lg`}>
           Live
-        </span>
+        </span>}
         {/* floating tech tags */}
         <div className="absolute bottom-3 left-4 flex flex-wrap gap-1.5">
           {project.technologies.slice(0, 3).map((t) => (
@@ -149,7 +165,7 @@ function Card({ project, index, onOpen }: { project: Project; index: number; onO
         {/* footer row */}
         <div className={`mt-5 pt-4 border-t ${ac.border} flex items-center justify-between`}>
           {/* Live icon button */}
-          <a
+          {project.live ? <a
             href={project.live}
             target="_blank"
             rel="noopener noreferrer"
@@ -158,7 +174,7 @@ function Card({ project, index, onOpen }: { project: Project; index: number; onO
             title="Live App"
           >
             <ExternalLink className="w-4 h-4" />
-          </a>
+          </a> : <span />}
           <span className={`flex items-center gap-1 text-xs font-semibold ${ac.textMuted} group-hover:${ac.text} transition-colors`}>
             Details <ArrowUpRight className="w-3.5 h-3.5" />
           </span>
@@ -234,7 +250,7 @@ function Modal({ project, onClose }: { project: Project; onClose: () => void }) 
           </div>
 
           {/* actions */}
-          <div className="flex gap-3">
+          {project.live && <div className="flex gap-3">
             <a
               href={project.live}
               target="_blank"
@@ -243,7 +259,7 @@ function Modal({ project, onClose }: { project: Project; onClose: () => void }) 
             >
               <ExternalLink className="w-4 h-4" /> Live App
             </a>
-          </div>
+          </div>}
         </div>
       </motion.div>
     </motion.div>
@@ -289,7 +305,7 @@ export default function Projects() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="grid sm:grid-cols-2 gap-8 max-w-4xl mx-auto"
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"
         >
           {projects.map((p, i) => (
             <Card key={i} project={p} index={i} onOpen={() => setSelected(i)} />

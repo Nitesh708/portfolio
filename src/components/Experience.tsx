@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
-import { Briefcase, Activity, LucideIcon } from "lucide-react"; // Import LucideIcon for better type safety
+import { Briefcase, Activity, Award, LucideIcon } from "lucide-react"; // Import LucideIcon for better type safety
 // Removed unnecessary React.ElementType import for LucideIcon
 
 // --- INTERFACES & DATA (No major changes needed here, data is complete) ---
@@ -18,7 +18,8 @@ interface LeadershipItem { // Renamed from 'Leadership' to 'LeadershipItem' for 
 // Define a map that links the title string to the LucideIcon component
 const IconMap: { [key: string]: LucideIcon } = {
   "Technical Lead": Briefcase,
-  "Freelance Development": Activity
+  "Freelance Development": Activity,
+  "Patent Filed": Award
 };
 
 // --- ANIMATION VARIANTS (No changes needed) ---
@@ -48,10 +49,16 @@ export default function Leadership() {
   const leadershipData: LeadershipItem[] = [ // Use the new interface name
     {
       title: "Technical Lead",
-      organization: "Cognecto Pvt. LTD",
+      organization: "Cognecto Pvt. LTD · Bangalore",
       duration: "Jan 2021 - Present",
       points: [
-        "Led the architecture and design of scalable, secure systems with modular components and enterprise-grade access controls. Delivered 400+ secured REST APIs and over 100 interactive charts, enabling fast, reliable access to critical operational data. Managed AWS infrastructure processing millions of daily events, ensuring high availability and seamless service scaling. Mentored and guided a 10+ member cross-functional team, contributing across backend, frontend, and platform delivery."
+        "Designed and developed 100+ interactive charts and web pages using Angular and HighCharts, implementing 400+ RESTful APIs with Spring Boot.",
+        "Architected and deployed an AWS-based IoT platform (Lambda, Kinesis, IoT Core, Flink) to process telemetry from over 1 million connected assets, achieving 99.9% uptime for event processing.",
+        "Implemented secure authentication and authorization for enterprise users using JWT, Spring Security, and RBAC, improving security compliance by 40%.",
+        "Led end-to-end system design covering AWS infrastructure (EC2, S3, Timestream, Redis), ensuring horizontal scalability and 50% faster deployments.",
+        "Developed and deployed a high-performance Python TCP/IP listener handling 50K+ concurrent device connections for real-time data streaming.",
+        "Partnered with hardware and site engineering teams to standardize device installation and testing workflows, reducing data integration errors by 30%.",
+        "Administered Jira, Git, and Bitbucket, and implemented CI/CD pipelines with automated build, test, and deployment, reducing release time by 35%."
       ],
     },
     {
@@ -59,7 +66,19 @@ export default function Leadership() {
       organization: "Grosint",
       duration: "2022 - 2024",
       points: [
-        "Built a scalable automation system using Appium for mobile workflows and Selenium for dynamic web scraping, enabling high-throughput data extraction across multiple platforms. Integrated 20+ third-party APIs to enhance data depth and responsiveness. Contributed to both backend (Flask) and frontend (Angular) systems, improving delivery efficiency and modularity across the platform."
+        "Engineered mobile data automation workflows using Appium and Celery, handling 1K+ real-time OSINT events daily with 90% faster data throughput.",
+        "Built a distributed automation framework using Celery and Redis for parallel execution across 30+ Appium instances.",
+        "Integrated 20+ third-party APIs (Cashfree, Telegram, Truecaller, and open-source platforms) into a Flask backend, with a dynamic Angular frontend.",
+        "Implemented web scraping pipelines using Selenium and Headless Chromium to process 10K+ dynamic data points weekly."
+      ],
+    },
+    {
+      title: "Patent Filed",
+      organization: "Hindalco Industries Limited & Cognecto Pvt. Ltd.",
+      duration: "Provisional Patent",
+      points: [
+        "System and Method for Payload Measurement of Trucks: an IoT-based system using rubber strain gauge sensors and machine learning to measure and monitor truck payloads in real time.",
+        "Inventors: Nitesh Jain, Sayantan Gangopadhyay, Anvi Singh."
       ],
     }
   ];
@@ -84,7 +103,7 @@ export default function Leadership() {
         >
           {/* Enhanced readability with a bolder font and consistent tracking */}
           <h2 className="text-4xl md:text-5xl font-extrabold text-teal-400 mb-4 tracking-tight">
-            Leadership & <span className="text-fuchsia-500">Involvement</span>
+            Experience & <span className="text-fuchsia-500">Achievements</span>
           </h2>
         </motion.div>
         

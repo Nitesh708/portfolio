@@ -90,13 +90,7 @@ export default function About() {
             "
           >
             <p className="text-gray-400 text-lg md:text-xl leading-relaxed md:leading-8">
-              Hello! I'm Nitesh, a passionate Full Stack Developer who loves bringing ideas to life
-              through code. My journey in tech is driven by curiosity, creativity, and a desire to
-              build meaningful, user-focused solutions that make a real impact. Over the years, I've
-              tackled a wide range of challenges — from designing seamless front-end experiences to
-              developing efficient, scalable backend systems. I’m passionate about continuous
-              learning, clean architecture, and creating solutions that are as reliable as they are
-              innovative.
+              Hello! I'm Nitesh, a Senior Full Stack Developer and Technical Lead with 5+ years of experience designing and developing scalable enterprise SaaS applications using Java, Spring Boot, Angular, Python, and AWS. I build high-performance backend services, REST APIs, microservices, and distributed systems, with a strong background in system design, cloud-native architecture, performance optimization, and technical leadership — focused on reliable, secure, and maintainable applications.
             </p>
           </div>
         </motion.div>

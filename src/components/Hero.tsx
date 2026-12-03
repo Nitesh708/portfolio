@@ -8,7 +8,7 @@ import { useState, useEffect } from 'react';
 
 // The constant with your desired roles (now using the article "a")
 const ROLES = [
-  "I am a Full Stack Developer",
+  "I am a Senior Full Stack Developer",
   "I love to code",
 ];
 
@@ -133,7 +133,7 @@ export default function Hero() {
 
           {/* Description based on Resume Profile */}
           <motion.p variants={item} className="text-base md:text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed">
-           Full Stack Developer specializing in architecting and deploying scalable, high-availability cloud solutions. Eager to solve complex, real-time data problems and contribute to dynamic engineering teams.
+           Senior Full Stack Developer and Technical Lead with 5+ years of experience building scalable enterprise SaaS applications using Java, Spring Boot, Angular, Python, and AWS — from REST APIs and microservices to distributed IoT systems.
           </motion.p>
 
           {/* Action Buttons */}
