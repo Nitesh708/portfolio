@@ -16,12 +16,14 @@ interface Project {
   highlights: Highlight[];
   technologies: string[];
   live?: string;
+  image?: string; // screenshot in /public/projects, e.g. '/projects/moment.png'
   accent: 'teal' | 'fuchsia';
 }
 
 const projects: Project[] = [
   {
     title: 'Moment',
+    image: '/projects/moment.png',
     subtitle: 'Digital Invitation Platform · Oct 2026 – Present',
     tagline: 'Animated digital invitations',
     description:
@@ -107,77 +109,86 @@ const cardV: Variants = {
   show:   { opacity: 1, y: 0, scale: 1, transition: { duration: 0.5, ease: 'easeOut' } },
 };
 
-/* ─── Card ───────────────────────────────────────────────────────────── */
+/* ─── Thumbnail (screenshot → live preview → decorative fallback) ───── */
+function Thumb({ project, index }: { project: Project; index: number }) {
+  const ac = a(project.accent);
+  const [imgFailed, setImgFailed] = useState(false);
+  const showImage = project.image && !imgFailed;
+
+  return (
+    <div className={`relative w-full sm:w-64 shrink-0 aspect-[16/10] overflow-hidden rounded-lg bg-gradient-to-br ${ac.gradFrom} via-[#0f0f1e] to-[#1a1a2b]`}>
+      {showImage ? (
+        <img
+          src={project.image}
+          alt={`${project.title} preview`}
+          loading="lazy"
+          onError={() => setImgFailed(true)}
+          className="absolute inset-0 w-full h-full object-cover object-top"
+        />
+      ) : project.live ? (
+        <iframe
+          src={project.live}
+          title={`${project.title} preview`}
+          loading="lazy"
+          tabIndex={-1}
+          aria-hidden="true"
+          sandbox="allow-scripts allow-same-origin"
+          className="absolute top-0 left-0 w-[400%] h-[400%] origin-top-left scale-[0.25] border-0 pointer-events-none bg-[#0d0d1a]"
+        />
+      ) : (
+        <>
+          <div className={`absolute -top-10 -right-10 w-40 h-40 rounded-full border ${ac.border} opacity-30`} />
+          <span className={`absolute -bottom-2 left-1 text-7xl font-black ${ac.text} opacity-10 leading-none select-none`}>
+            {String(index + 1).padStart(2, '0')}
+          </span>
+        </>
+      )}
+      {/* open-details hint, like LinkedIn's link badge */}
+      <span className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
+        <span className="p-2.5 rounded-full bg-black/70 text-white">
+          <ArrowUpRight className="w-5 h-5" />
+        </span>
+      </span>
+    </div>
+  );
+}
+
+/* ─── Card (LinkedIn-style row) ──────────────────────────────────────── */
 function Card({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
   const ac = a(project.accent);
 
   return (
     <motion.article
       variants={cardV}
-      whileHover={{ y: -8, transition: { duration: 0.25 } }}
-      className="group relative flex flex-col bg-[#12121f] rounded-2xl overflow-hidden cursor-pointer"
-      style={{ boxShadow: '0 0 0 1px rgba(255,255,255,0.06), 0 20px 40px rgba(0,0,0,0.4)' }}
+      whileHover={{ y: -3, transition: { duration: 0.2 } }}
+      className="group flex flex-col sm:flex-row gap-5 bg-[#12121f] rounded-xl p-4 cursor-pointer border border-white/5 hover:border-white/15 transition-colors"
       onClick={onOpen}
     >
-      {/* ── Visual header ────────────────────────────────────────────── */}
-      <div className={`relative h-48 overflow-hidden bg-gradient-to-br ${ac.gradFrom} via-[#0f0f1e] to-[#1a1a2b]`}>
-        {/* dot-grid texture */}
-        <div
-          className="absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.6) 1px, transparent 1px)',
-            backgroundSize: '22px 22px',
-          }}
-        />
-        {/* decorative rings */}
-        <div className={`absolute -top-14 -right-14 w-56 h-56 rounded-full border ${ac.border} opacity-30`} />
-        <div className={`absolute -top-5  -right-5  w-32 h-32 rounded-full border ${ac.border} opacity-20`} />
-        <div className={`absolute  top-10  right-10 w-14 h-14 rounded-full ${ac.bg}  opacity-50`} />
-        {/* large watermark number */}
-        <span className={`absolute -bottom-3 -left-1 text-[7rem] font-black ${ac.text} opacity-[0.06] leading-none select-none pointer-events-none`}>
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        {/* Live badge */}
-        {project.live && <span className={`absolute top-3 right-3 px-3 py-1 ${ac.badgeBg} ${ac.badgeText} text-xs font-bold rounded-full shadow-lg`}>
-          Live
-        </span>}
-        {/* floating tech tags */}
-        <div className="absolute bottom-3 left-4 flex flex-wrap gap-1.5">
-          {project.technologies.slice(0, 3).map((t) => (
-            <span key={t} className={`px-2.5 py-0.5 ${ac.bg} ${ac.text} border ${ac.border} rounded-full text-xs font-semibold backdrop-blur-sm`}>
+      <Thumb project={project} index={index} />
+
+      <div className="flex flex-col flex-1 min-w-0">
+        <h3 className="text-lg font-bold text-white leading-snug">{project.title}</h3>
+        <p className="text-sm text-gray-400 mt-0.5">{project.subtitle}</p>
+        <p className={`text-sm font-semibold ${ac.text} mt-2`}>{project.tagline}</p>
+        <p className="text-gray-500 text-sm leading-relaxed line-clamp-2 mt-1">{project.description}</p>
+
+        <div className="mt-auto pt-3 flex flex-wrap items-center gap-1.5">
+          {project.technologies.map((t) => (
+            <span key={t} className={`px-2.5 py-0.5 ${ac.bg} ${ac.text} border ${ac.border} rounded-full text-xs font-semibold`}>
               {t}
             </span>
           ))}
-          {project.technologies.length > 3 && (
-            <span className="px-2.5 py-0.5 bg-white/5 border border-white/10 text-gray-400 rounded-full text-xs">
-              +{project.technologies.length - 3}
-            </span>
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className={`ml-auto inline-flex items-center gap-1 text-xs font-semibold ${ac.text} hover:underline`}
+            >
+              Live <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           )}
-        </div>
-      </div>
-
-      {/* ── Body ─────────────────────────────────────────────────────── */}
-      <div className="flex flex-col flex-1 p-6">
-        <h3 className="text-xl font-bold text-white mb-1 leading-snug">{project.title}</h3>
-        <p className={`text-sm font-semibold ${ac.text} mb-3`}>{project.tagline}</p>
-        <p className="text-gray-500 text-sm leading-relaxed line-clamp-2 flex-1">{project.description}</p>
-
-        {/* footer row */}
-        <div className={`mt-5 pt-4 border-t ${ac.border} flex items-center justify-between`}>
-          {/* Live icon button */}
-          {project.live ? <a
-            href={project.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className={`p-2 rounded-lg border ${ac.border} ${ac.bg} ${ac.text} hover:opacity-80 transition-opacity`}
-            title="Live App"
-          >
-            <ExternalLink className="w-4 h-4" />
-          </a> : <span />}
-          <span className={`flex items-center gap-1 text-xs font-semibold ${ac.textMuted} group-hover:${ac.text} transition-colors`}>
-            Details <ArrowUpRight className="w-3.5 h-3.5" />
-          </span>
         </div>
       </div>
     </motion.article>
@@ -305,7 +316,7 @@ export default function Projects() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto"
+          className="flex flex-col gap-5 max-w-3xl mx-auto"
         >
           {projects.map((p, i) => (
             <Card key={i} project={p} index={i} onOpen={() => setSelected(i)} />
