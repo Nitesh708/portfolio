@@ -17,7 +17,7 @@ const socialLinks = [
   {
     platform: 'GitHub',
     icon: Github,
-    url: "https://github.com/nitesh708  " // Assuming a link structure
+    url: "https://github.com/Nitesh708" // Assuming a link structure
   },
   {
     platform: 'LinkedIn',

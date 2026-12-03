@@ -160,7 +160,7 @@ export default function Hero() {
           {/* Social Links */}
           <motion.div variants={item} className="flex justify-center gap-8 pt-12">
             <a
-              href="https://github.com/nites7085"
+              href="https://github.com/Nitesh708"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-teal-400 transition-colors duration-300 transform hover:scale-110"
@@ -169,7 +169,7 @@ export default function Hero() {
               <Github className="w-6 h-6 md:w-7 md:h-7" />
             </a>
             <a
-              href="www.linkedin.com/in/nitesh7085"
+              href="https://www.linkedin.com/in/nitesh7085"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-400 hover:text-teal-400 transition-colors duration-300 transform hover:scale-110"
