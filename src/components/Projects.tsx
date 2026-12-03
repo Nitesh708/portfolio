@@ -23,7 +23,6 @@ interface Project {
 const projects: Project[] = [
   {
     title: 'Moment',
-    image: '/projects/moment.png',
     subtitle: 'Digital Invitation Platform · Oct 2026 – Present',
     tagline: 'Animated digital invitations',
     description:
@@ -35,6 +34,7 @@ const projects: Project[] = [
       { icon: ShieldCheck, text: 'Access controls protecting user data' },
     ],
     technologies: ['Next.js', 'React', 'Supabase', 'Vercel'],
+    live: 'https://moment-three-sigma.vercel.app/',
     accent: 'teal',
   },
   {
@@ -116,7 +116,7 @@ function Thumb({ project, index }: { project: Project; index: number }) {
   const showImage = project.image && !imgFailed;
 
   return (
-    <div className={`relative w-full sm:w-64 shrink-0 aspect-[16/10] overflow-hidden rounded-lg bg-gradient-to-br ${ac.gradFrom} via-[#0f0f1e] to-[#1a1a2b]`}>
+    <div className={`relative w-full shrink-0 aspect-[16/10] overflow-hidden rounded-lg bg-gradient-to-br ${ac.gradFrom} via-[#0f0f1e] to-[#1a1a2b]`}>
       {showImage ? (
         <img
           src={project.image}
@@ -161,7 +161,7 @@ function Card({ project, index, onOpen }: { project: Project; index: number; onO
     <motion.article
       variants={cardV}
       whileHover={{ y: -3, transition: { duration: 0.2 } }}
-      className="group flex flex-col sm:flex-row gap-5 bg-[#12121f] rounded-xl p-4 cursor-pointer border border-white/5 hover:border-white/15 transition-colors"
+      className="group flex flex-col gap-4 bg-[#12121f] rounded-xl p-4 cursor-pointer border border-white/5 hover:border-white/15 transition-colors"
       onClick={onOpen}
     >
       <Thumb project={project} index={index} />
@@ -316,7 +316,7 @@ export default function Projects() {
           initial="hidden"
           whileInView="show"
           viewport={{ once: true }}
-          className="flex flex-col gap-5 max-w-3xl mx-auto"
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
         >
           {projects.map((p, i) => (
             <Card key={i} project={p} index={i} onOpen={() => setSelected(i)} />
