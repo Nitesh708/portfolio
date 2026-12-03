@@ -4,13 +4,14 @@ import {
   ExternalLink, X, ArrowUpRight,
   Users, Zap, Database, Layers,
   Gamepad2, Wifi, Puzzle,
-  Mail, ShieldCheck, FileDown, Palette,
+  Mail, ShieldCheck, FileDown, Palette, CalendarDays,
 } from 'lucide-react';
 
 interface Highlight { icon: React.ElementType; text: string }
 interface Project {
   title: string;
   subtitle: string;
+  dates: string;
   tagline: string;
   description: string;
   highlights: Highlight[];
@@ -23,7 +24,8 @@ interface Project {
 const projects: Project[] = [
   {
     title: 'Moment',
-    subtitle: 'Digital Invitation Platform · Oct 2026 – Present',
+    subtitle: 'Digital Invitation Platform',
+    dates: 'Oct 2026 – Present',
     tagline: 'Animated digital invitations',
     description:
       'A full stack platform for creating and sharing animated digital invitations, with templates for weddings, birthdays, festivals, corporate events, and other occasions.',
@@ -39,7 +41,8 @@ const projects: Project[] = [
   },
   {
     title: 'Impostor Word Game',
-    subtitle: 'Personal Project · April 2026 – Present',
+    subtitle: 'Personal Project',
+    dates: 'Apr 2026 – Present',
     tagline: 'Cross-platform multiplayer party game',
     description:
       'A cross-platform multiplayer party game for up to 10 players across React web and Flutter mobile (Android & macOS) via shared room codes. Real-time phases — lobby, word reveal, discussion, voting, results — synced with sub-100ms latency.',
@@ -55,7 +58,8 @@ const projects: Project[] = [
   },
   {
     title: 'Clue-Do',
-    subtitle: 'Personal Project · May 2026 – Jun 2026',
+    subtitle: 'Personal Project',
+    dates: 'May 2026 – Jun 2026',
     tagline: 'Real-time multiplayer mystery deduction game',
     description:
       'A real-time multiplayer mystery deduction game inspired by Cluedo (originally titled Crimson Manor), where players gather clues, eliminate suspects, and identify the correct suspect, weapon, and location.',
@@ -169,6 +173,9 @@ function Card({ project, index, onOpen }: { project: Project; index: number; onO
       <div className="flex flex-col flex-1 min-w-0">
         <h3 className="text-lg font-bold text-white leading-snug">{project.title}</h3>
         <p className="text-sm text-gray-400 mt-0.5">{project.subtitle}</p>
+        <p className="flex items-center gap-1.5 text-xs text-gray-500 mt-1 whitespace-nowrap">
+          <CalendarDays className="w-3.5 h-3.5" /> {project.dates}
+        </p>
         <p className={`text-sm font-semibold ${ac.text} mt-2`}>{project.tagline}</p>
         <p className="text-gray-500 text-sm leading-relaxed line-clamp-2 mt-1">{project.description}</p>
 
@@ -233,7 +240,7 @@ function Modal({ project, onClose }: { project: Project; onClose: () => void }) 
           {/* title block */}
           <div className="mb-6 pr-10">
             <h3 className="text-2xl md:text-3xl font-bold text-white mb-1">{project.title}</h3>
-            <p className={`text-sm font-semibold ${ac.text}`}>{project.subtitle}</p>
+            <p className={`text-sm font-semibold ${ac.text}`}>{project.subtitle} · {project.dates}</p>
           </div>
 
           {/* description */}
