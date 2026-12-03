@@ -20,6 +20,7 @@ export default function Navigation() {
     { name: "Skills", href: "#skills" },
     { name: "Experience", href: "#leadership" },
     { name: "Projects", href: "#projects" },
+    { name: "Education", href: "#education" },
     { name: "Contact", href: "#contact" },
   ];
 
